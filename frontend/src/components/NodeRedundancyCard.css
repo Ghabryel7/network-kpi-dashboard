@@ -1,0 +1,430 @@
+/* NodeRedundancyCard.css - Componente para exibir métricas com redundância A/C */
+
+.node-redundancy-card {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0;
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+/* Status baseado na redundância */
+.node-redundancy-card.redundant {
+  border-left: 4px solid #10b981;
+}
+
+.node-redundancy-card.single {
+  border-left: 4px solid #f59e0b;
+}
+
+.node-redundancy-card.down {
+  border-left: 4px solid #ef4444;
+}
+
+/* Header do card */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--surface-secondary);
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.card-header:hover {
+  background: var(--surface-hover);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.system-label {
+  background: var(--primary-color);
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Status da redundância */
+.redundancy-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.redundancy-status.redundant {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+}
+
+.redundancy-status.single {
+  background: rgba(245, 158, 11, 0.1);
+  color: #d97706;
+}
+
+.redundancy-status.down {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.status-icon {
+  display: flex;
+  align-items: center;
+}
+
+.expand-button {
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 4px 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.expand-button:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+/* Body do card */
+.card-body {
+  padding: 0;
+}
+
+/* Grid dos nodes */
+.nodes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border-color);
+}
+
+.node-section {
+  background: var(--surface-color);
+  padding: 20px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.node-section:hover {
+  background: var(--surface-hover);
+}
+
+.node-section.active {
+  border-left: 3px solid #10b981;
+}
+
+.node-section.inactive {
+  border-left: 3px solid #ef4444;
+  opacity: 0.7;
+}
+
+/* Header do node */
+.node-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.node-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.node-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.node-status.online {
+  color: #059669;
+}
+
+.node-status.offline {
+  color: #dc2626;
+}
+
+/* Métricas do node */
+.node-metrics {
+  text-align: left;
+}
+
+.metric-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.metric-unit {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.metric-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Seção expandida */
+.card-expanded {
+  padding: 20px;
+  background: var(--surface-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+.comparison-section h4 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.comparison-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.comparison-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: var(--surface-color);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.comparison-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.comparison-value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.comparison-value.warning {
+  color: #d97706;
+}
+
+.comparison-value.normal {
+  color: #059669;
+}
+
+/* Alertas */
+.comparison-alert,
+.redundancy-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  color: #d97706;
+}
+
+.redundancy-warning {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+  color: #dc2626;
+}
+
+.redundancy-warning strong {
+  color: #dc2626;
+}
+
+.redundancy-warning p {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+}
+
+/* Versão compacta */
+.node-redundancy-card.compact {
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.node-redundancy-card.compact .card-header {
+  padding: 0;
+  background: none;
+  border: none;
+  margin-bottom: 12px;
+  cursor: default;
+}
+
+.node-redundancy-card.compact .card-header:hover {
+  background: none;
+}
+
+.node-redundancy-card.compact .card-title {
+  font-size: 14px;
+}
+
+.redundancy-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.redundancy-indicator.redundant {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+}
+
+.redundancy-indicator.single {
+  background: rgba(245, 158, 11, 0.1);
+  color: #d97706;
+}
+
+.redundancy-indicator.down {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.indicator-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Grid compacto */
+.nodes-grid.compact {
+  display: flex;
+  gap: 12px;
+  background: none;
+}
+
+.nodes-grid.compact .node-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--surface-secondary);
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  flex: 1;
+}
+
+.nodes-grid.compact .node-item.active {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.nodes-grid.compact .node-item.inactive {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+  opacity: 0.7;
+}
+
+.nodes-grid.compact .node-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.nodes-grid.compact .node-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Warning de diferença */
+.difference-warning {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #d97706;
+  text-align: center;
+  justify-content: center;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .nodes-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .comparison-metrics {
+    grid-template-columns: 1fr;
+  }
+  
+  .card-header {
+    padding: 12px 16px;
+  }
+  
+  .node-section {
+    padding: 16px;
+  }
+  
+  .card-expanded {
+    padding: 16px;
+  }
+}
+
+/* Tema escuro */
+[data-theme="dark"] .node-redundancy-card {
+  background: var(--surface-color);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .card-header {
+  background: var(--surface-secondary);
+}
+
+[data-theme="dark"] .nodes-grid.compact .node-item {
+  background: var(--surface-secondary);
+}

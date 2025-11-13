@@ -1,0 +1,615 @@
+/* themes.css - Sistema Global de Temas */
+
+/* Variáveis CSS para os temas */
+:root {
+  /* Tema Claro */
+  --bg-primary: #f8f9fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f9fafb;
+  
+  --text-primary: #1f2937;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  
+  --border-color: #e5e7eb;
+  --border-light: #f3f4f6;
+  
+  --header-bg: linear-gradient(135deg, #1e3a8a, #1e40af);
+  --header-text: #ffffff;
+  
+  /* Cores de destaque */
+  --primary: #1e40af;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+  
+  /* Bordas padronizadas */
+  --border-radius-sm: 6px;
+  --border-radius: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+  
+  /* Estados de interação */
+  --bg-hover: #f3f4f6;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+  /* Typography padrão */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+}
+
+/* Tema Escuro */
+[data-theme="dark"] {
+  --bg-primary: #1f2937;
+  --bg-secondary: #374151;
+  --bg-tertiary: #4b5563;
+  
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  
+  --border-color: #4b5563;
+  --border-light: #6b7280;
+  
+  --header-bg: linear-gradient(135deg, #1e3a8a, #1e40af);
+  --header-text: #ffffff;
+  
+  /* Estados de interação no tema escuro */
+  --bg-hover: #4b5563;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Tamanhos de Fonte */
+[data-font-size="small"] {
+  --font-size-base: 12px;
+  --font-size-sm: 11px;
+  --font-size-lg: 14px;
+  --font-size-xl: 16px;
+  --font-size-2xl: 18px;
+  --font-size-3xl: 20px;
+}
+
+[data-font-size="medium"] {
+  --font-size-base: 14px;
+  --font-size-sm: 12px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+}
+
+[data-font-size="large"] {
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 28px;
+}
+
+[data-font-size="extra-large"] {
+  --font-size-base: 18px;
+  --font-size-sm: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 28px;
+  --font-size-3xl: 32px;
+}
+
+/* Modo Daltônico */
+[data-colorblind="true"] {
+  --primary: #000000;
+  --success: #000000;
+  --warning: #666666;
+  --danger: #000000;
+  --info: #333333;
+}
+
+/* Aplicação global dos temas */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: var(--font-size-base);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Headers globais - mantém sempre o gradiente azul */
+.page-header,
+.dashboard-header,
+.report-header,
+.profile-header,
+.help-header,
+.settings-header,
+.hero-section {
+  background: var(--header-bg) !important;
+  color: var(--header-text) !important;
+}
+
+.page-header h1,
+.dashboard-header h1,
+.report-header h1,
+.profile-header h1,
+.help-header h1,
+.settings-header h1,
+.hero-section h1,
+.chart-header h3,
+.kpi-header h3,
+.section-header h2 {
+  color: var(--header-text) !important;
+}
+
+.page-header p,
+.dashboard-header p,
+.report-header p,
+.profile-header p,
+.help-header p,
+.settings-header p,
+.hero-section p {
+  color: var(--header-text) !important;
+  opacity: 0.9;
+}
+
+/* === CLASSES PADRÃO PARA CONSISTÊNCIA === */
+
+/* Títulos de Cards Padronizados */
+.card-title {
+  color: var(--text-primary);
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+}
+
+.card-title.large {
+  font-size: var(--font-size-2xl);
+  margin-bottom: 20px;
+}
+
+.card-title.center {
+  text-align: center;
+}
+
+/* Cards Padronizados */
+.standard-card {
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.standard-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.standard-card.compact {
+  padding: 16px;
+}
+
+/* Card de título para seções - não ocupa largura total */
+.standard-card.title-section {
+  padding: 12px 20px;
+  margin: 24px auto 16px auto;
+  max-width: 400px;
+  text-align: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Sistema de Abas */
+.dashboard-tabs {
+  margin-top: 24px;
+}
+
+.tab-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.tab-button {
+  padding: 12px 24px;
+  background: transparent;
+  border: none;
+  border-radius: var(--border-radius-base) var(--border-radius-base) 0 0;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.tab-button:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.tab-button.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid var(--primary);
+}
+
+.tab-content {
+  padding-top: 16px;
+}
+
+/* Nota explicativa no Dashboard */
+.dashboard-note {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--info);
+  border-radius: var(--border-radius-base);
+  padding: 12px 16px;
+  margin-bottom: 24px;
+}
+
+.dashboard-note p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.dashboard-note a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.dashboard-note a:hover {
+  text-decoration: underline;
+}
+
+/* KPI Cards Padronizados */
+.kpi-card-standard {
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-card-standard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--primary);
+  transition: background 0.3s ease;
+}
+
+.kpi-card-standard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-header-standard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.kpi-icon-standard {
+  font-size: 20px;
+  opacity: 0.8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpi-label-standard {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.kpi-value-standard {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  line-height: 1;
+}
+
+.kpi-details-standard {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  padding: 3px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--info);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Headers de Seção Padronizados */
+.section-header {
+  color: var(--text-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.section-header.left {
+  text-align: left;
+}
+
+/* Grids Padronizados */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.cards-grid.large {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.charts-grid-standard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+/* Correção específica para títulos de gráficos e seções */
+.chart-header h3,
+.kpi-header h3,
+.section-header h2,
+.executive-section h2,
+.analytics-section h2 {
+  color: var(--text-primary) !important;
+}
+
+.chart-card .chart-header h3,
+.kpi-card .kpi-header h3,
+.executive-card .card-header span,
+.analytics-card h3 {
+  color: var(--text-primary) !important;
+}
+
+/* Cards e containers */
+.card,
+.config-card,
+.chart-card,
+.kpi-card,
+.stat-card,
+.action-card,
+.profile-card,
+.details-section,
+.activities-section,
+.security-section,
+.recent-reports-card,
+.preview-card,
+.faq-item,
+.metric-card,
+.filters-card,
+.metrics-selection,
+.visualization-section,
+.settings-section {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+/* Títulos e textos */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+.text-muted,
+.metric-description,
+.activity-details,
+.report-details,
+.faq-answer p,
+.empty-state p {
+  color: var(--text-muted);
+}
+
+/* Inputs e forms */
+input, select, textarea {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+}
+
+/* Labels */
+label {
+  color: var(--text-secondary);
+}
+
+/* Bordas */
+.border,
+.chart-header,
+.config-group,
+.details-section h3,
+.activities-section h3,
+.security-section h3 {
+  border-color: var(--border-light);
+}
+
+/* Estados vazios */
+.empty-state,
+.empty-reports,
+.empty-dashboard {
+  color: var(--text-muted);
+}
+
+/* Tabelas */
+table th {
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+table td {
+  color: var(--text-primary);
+}
+
+table tr:hover {
+  background-color: var(--bg-tertiary);
+}
+
+/* Botões - mantém cores específicas mas ajusta texto */
+.btn-primary {
+  background: linear-gradient(135deg, #1e3a8a, #1e40af);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: #6b7280;
+  color: #ffffff;
+}
+
+.btn-success {
+  background: var(--success);
+  color: #ffffff;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Indicadores de status */
+.status-indicator.healthy .status-dot {
+  background: var(--success);
+}
+
+.status-indicator.warning .status-dot {
+  background: var(--warning);
+}
+
+.status-indicator.critical .status-dot {
+  background: var(--danger);
+}
+
+/* Barras de progresso e indicadores */
+.trend-indicator.up {
+  color: var(--success);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.trend-indicator.down {
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.trend-indicator.stable {
+  color: var(--text-muted);
+  background: rgba(107, 114, 128, 0.1);
+}
+
+/* Navegação - preserva estilo original */
+.sidebar {
+  /* Mantém estilo original - não aplica tema */
+}
+
+/* Logo areas - preserva fundo original */
+.hero-logo,
+.surf-logo {
+  /* Mantém estilo original */
+}
+
+/* Transições suaves */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Modo Daltônico - ajustes específicos */
+[data-colorblind="true"] .btn-primary {
+  background: #000000;
+  border: 2px solid #ffffff;
+}
+
+[data-colorblind="true"] .btn-success {
+  background: #000000;
+  border: 2px solid #ffffff;
+  position: relative;
+}
+
+[data-colorblind="true"] .btn-success::after {
+  content: '✓';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffffff;
+}
+
+[data-colorblind="true"] .status-indicator.healthy::after {
+  content: '✓';
+  margin-left: 8px;
+  color: var(--header-text);
+}
+
+[data-colorblind="true"] .status-indicator.warning::after {
+  content: '⚠';
+  margin-left: 8px;
+  color: var(--header-text);
+}
+
+[data-colorblind="true"] .status-indicator.critical::after {
+  content: '✗';
+  margin-left: 8px;
+  color: var(--header-text);
+}

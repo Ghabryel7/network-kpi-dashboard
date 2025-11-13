@@ -1,0 +1,914 @@
+/* --- ESTRUTURA PRINCIPAL COM CSS GRID --- */
+.app-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr; 
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  transition: grid-template-columns 0.3s ease-in-out;
+}
+
+.app-layout.collapsed {
+  grid-template-columns: 60px 1fr;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  overflow: hidden;
+  border-right: 1px solid var(--border-color);
+  height: 100vh;
+  max-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* --- CONTEÚDO PRINCIPAL --- */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.content-wrapper {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* ===== ESTILOS INTERNOS DA SIDEBAR (ESTADO EXPANDIDO) ===== */
+.sidebar-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 0 5px;
+  height: 40px; /* Altura fixa para alinhar */
+}
+
+.sidebar-logo-text { 
+  font-size: 1.5em; 
+  color: var(--text-primary); 
+  font-weight: bold; 
+  white-space: nowrap; 
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-toggle-btn { 
+  background: none; 
+  border: none; 
+  color: #a0aec0; 
+  font-size: 1.5em; 
+  cursor: pointer; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  padding: 8px; 
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.menu-toggle-btn:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1; 
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: visible;
+}
+
+/* Submenu Styles */
+.menu-item-group {
+  position: relative;
+}
+
+.submenu-toggle {
+  width: 100%;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+}
+
+.submenu-toggle .submenu-arrow {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: transform 0.2s ease;
+}
+
+.submenu-toggle.expanded .submenu-arrow {
+  transform: translateY(-50%) rotate(0deg);
+}
+
+.submenu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  margin-left: 20px;
+  border-left: 2px solid var(--border-color);
+  animation: slideDown 0.2s ease-out;
+}
+
+.submenu-item {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-muted);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 2px 0;
+  font-size: 0.9em;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.submenu-item:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.submenu-item.active {
+  background-color: var(--primary);
+  color: white;
+}
+
+.submenu-text {
+  font-weight: 500;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 300px;
+  }
+}
+
+.sidebar-footer {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.menu-item { 
+  display: flex; 
+  align-items: center; 
+  justify-content: flex-start; 
+  gap: 15px; 
+  padding: 12px 15px; 
+  border-radius: 8px; 
+  cursor: pointer; 
+  font-weight: 500; 
+  white-space: nowrap; 
+  text-decoration: none; 
+  color: inherit; 
+  transition: background-color 0.2s, color 0.2s; 
+}
+
+.menu-item:hover { 
+  background-color: var(--bg-tertiary); 
+  color: var(--text-primary); 
+}
+
+/* Estilos para submenu */
+.menu-group {
+  position: relative;
+}
+
+.submenu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 12px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.95em;
+  color: inherit;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.submenu-toggle:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.submenu-arrow {
+  font-size: 12px;
+  transition: transform 0.2s ease;
+  margin-left: auto;
+}
+
+/* Submenu - versão limpa e única */
+.submenu {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0 0;
+  background-color: var(--bg-tertiary);
+  border-radius: 6px;
+  border-left: 3px solid var(--border-color);
+  overflow: hidden;
+}
+
+.submenu-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  border: none;
+  background: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.submenu-item:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.submenu-item.active {
+  background-color: var(--primary);
+  color: white;
+}
+
+.submenu-item.disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.submenu-item.disabled:hover {
+  background-color: transparent;
+  color: var(--text-muted);
+}
+
+.submenu-text {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.menu-item.active { 
+  background-color: #3182ce; 
+  color: var(--text-primary); 
+}
+
+.menu-item.active-system {
+  background-color: #2d5aa0;
+  color: var(--text-primary);
+  position: relative;
+}
+
+.menu-item.active-system::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background-color: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+}
+
+.menu-icon { 
+  font-size: 1.4em; 
+  flex-shrink: 0; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Menu items - versão limpa */
+.menu-text {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.user-info-link {
+  text-decoration: none;
+  display: block;
+  border-radius: 8px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all 0.2s ease;
+}
+
+.user-info-link:hover .user-info { 
+  background-color: var(--bg-tertiary); 
+}
+
+.user-info { 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  padding: 8px; 
+  border-radius: 8px; 
+  transition: background-color 0.2s; 
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.user-details { 
+  display: flex; 
+  flex-direction: column; 
+  white-space: nowrap; 
+}
+
+.user-name { 
+  color: var(--text-primary); 
+  font-weight: 500; 
+  font-size: 0.9em; 
+}
+
+.user-role { 
+  font-size: 0.8em; 
+  color: #a0aec0; 
+  text-transform: capitalize; 
+}
+
+.sidebar-footer-actions {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 4px;
+  border-top: 1px solid #4a5568;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+.footer-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background-color: transparent;
+  color: #a0aec0;
+  font-size: 1.2em;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.footer-icon-btn:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.footer-icon-btn.logout-btn:hover {
+  background-color: #e53e3e;
+  color: var(--text-primary);
+}
+
+.submenu-arrow-icon { 
+  margin-left: auto; 
+  transition: transform 0.3s; 
+}
+
+.menu-item.open .submenu-arrow-icon { 
+  transform: rotate(180deg); 
+}
+
+/* Definições duplicadas removidas para evitar conflitos */
+
+/* ===== ESTADO ENCOLHIDO ===== */
+.app-layout.collapsed .sidebar { 
+  width: 60px;
+}
+
+/* Remove margin-left porque o grid já cuida do layout */
+
+/* Esconde os textos e detalhes quando colapsado - APENAS na sidebar */
+.app-layout.collapsed .sidebar .menu-text,
+.app-layout.collapsed .sidebar .sidebar-logo-text,
+.app-layout.collapsed .sidebar .user-details,
+.app-layout.collapsed .sidebar .submenu-arrow-icon {
+  display: none;
+}
+
+/* Centraliza os ícones quando colapsado - APENAS na sidebar */
+.app-layout.collapsed .sidebar .menu-item,
+.app-layout.collapsed .sidebar .logout-button-sidebar {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.app-layout.collapsed .sidebar .user-info-link {
+  justify-content: center;
+  padding: 8px 0;
+}
+
+/* Ajustar o avatar quando colapsado - APENAS na sidebar */
+.app-layout.collapsed .sidebar .user-avatar {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto;
+  font-size: 10px;
+}
+
+/* Esconde o submenu quando colapsado */
+.app-layout.collapsed .submenu {
+  display: none;
+}
+
+/* Ajusta o rodapé quando colapsado - APENAS na sidebar */
+.app-layout.collapsed .sidebar .user-info {
+  background: none;
+}
+
+.app-layout.collapsed .sidebar .sidebar-footer {
+  border-top: none;
+}
+
+/* Centraliza o cabeçalho quando colapsado - APENAS na sidebar */
+.app-layout.collapsed .sidebar .sidebar-header {
+  justify-content: center;
+  padding: 0;
+}
+
+/* Ajusta as ações do cabeçalho quando colapsado */
+.app-layout.collapsed .header-actions {
+  justify-content: center;
+  width: 100%;
+}
+
+/* Esconde o indicador de tempo real quando colapsado */
+.app-layout.collapsed .header-actions .realtime-indicator {
+  display: none;
+}
+
+/* Centralizar completamente o menu toggle quando colapsado */
+.app-layout.collapsed .menu-toggle-btn {
+  margin: 0 auto;
+}
+
+/* Melhorar o espaçamento da sidebar footer quando colapsada */
+.app-layout.collapsed .sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+}
+
+.app-layout.collapsed .sidebar-footer-actions {
+  border-top: none;
+  padding-top: 8px;
+  margin-top: 8px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-layout.collapsed .footer-icon-btn {
+  width: 32px;
+  height: 32px;
+}
+
+/* ===== SUBMENU DE ELEMENTOS (SEGUNDA BARRA LATERAL) ===== */
+.app-layout {
+  position: relative;
+}
+
+.dashboard-submenu {
+  position: absolute;
+  left: 260px; /* Posiciona ao lado da barra principal */
+  top: 0;
+  width: 320px;
+  height: 100vh;
+  background: var(--background-secondary, #ffffff);
+  border-right: 1px solid var(--border-color, #e2e8f0);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.app-layout.collapsed .dashboard-submenu {
+  left: 60px; /* Ajusta quando a barra principal está colapsada */
+}
+
+.submenu-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  background: var(--background-primary, #f8fafc);
+}
+
+.submenu-header .header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.submenu-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary, #1e293b);
+  margin: 0;
+}
+
+.submenu-header .header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.submenu-header .refresh-btn,
+.submenu-header .close-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: white;
+  color: var(--text-secondary, #64748b);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submenu-header .refresh-btn:hover,
+.submenu-header .close-btn:hover {
+  background: var(--background-hover, #f1f5f9);
+  border-color: var(--border-hover, #cbd5e1);
+  color: var(--text-primary, #1e293b);
+}
+
+.submenu-header .refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.submenu-header .refresh-btn svg.spinning {
+  animation: spin 1s linear infinite;
+}
+
+.submenu-header .last-update {
+  font-size: 12px;
+  color: var(--text-tertiary, #94a3b8);
+}
+
+.submenu-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.systems-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Reutilizar estilos do DashboardLayout para os system-item */
+.submenu-content .system-item {
+  margin-bottom: 4px;
+  background: white;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.submenu-content .system-item:hover {
+  border-color: var(--primary-color, #2563eb);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+}
+
+.submenu-content .system-item.selected {
+  border-color: var(--primary-color, #2563eb);
+  background: var(--primary-background, #eff6ff);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+}
+
+.submenu-content .system-item.active-system {
+  position: relative;
+  border-color: #059669;
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  box-shadow: 0 4px 16px rgba(5, 150, 105, 0.2);
+}
+
+.submenu-content .system-item.active-system::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  border-radius: 0 4px 4px 0;
+}
+
+.submenu-content .system-main {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  gap: 12px;
+}
+
+.submenu-content .system-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-primary, #f8fafc);
+  border-radius: 6px;
+  color: var(--text-secondary, #64748b);
+  flex-shrink: 0;
+}
+
+.submenu-content .system-item.selected .system-icon {
+  background: var(--primary-color, #2563eb);
+  color: white;
+}
+
+.submenu-content .system-item.active-system .system-icon {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.submenu-content .system-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.submenu-content .system-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #1e293b);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.submenu-content .system-item.active-system .system-name {
+  color: #065f46;
+  font-weight: 700;
+}
+
+.submenu-content .system-status {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.submenu-content .status-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.submenu-content .status-icon.redundant {
+  color: #10b981;
+}
+
+.submenu-content .status-icon.single {
+  color: #f59e0b;
+}
+
+.submenu-content .status-icon.down {
+  color: #ef4444;
+}
+
+.submenu-content .status-icon.unknown {
+  color: #6b7280;
+}
+
+.submenu-content .system-details {
+  padding: 0 12px 12px;
+  border-top: 1px solid var(--border-light, #f1f5f9);
+  background: var(--background-light, #fafbfc);
+}
+
+.submenu-content .redundancy-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-top: 8px;
+}
+
+.submenu-content .redundancy-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary, #64748b);
+}
+
+.submenu-content .node-indicators {
+  display: flex;
+  gap: 8px;
+}
+
+.submenu-content .node-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: white;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+  font-size: 11px;
+}
+
+.submenu-content .node-label {
+  color: var(--text-secondary, #64748b);
+  font-weight: 500;
+}
+
+.submenu-content .node-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.submenu-content .node-dot.active {
+  background: #10b981;
+  box-shadow: 0 0 4px rgba(16, 185, 129, 0.4);
+}
+
+.submenu-content .loading-state,
+.submenu-content .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.submenu-content .loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border-color, #e2e8f0);
+  border-top: 2px solid var(--primary-color, #2563eb);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 12px;
+}
+
+.submenu-content .empty-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--text-tertiary, #94a3b8);
+  margin-bottom: 16px;
+}
+
+.submenu-content .empty-state h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary, #1e293b);
+  margin-bottom: 8px;
+}
+
+.submenu-content .empty-state p {
+  font-size: 14px;
+  color: var(--text-secondary, #64748b);
+  margin-bottom: 16px;
+}
+
+.submenu-content .retry-btn {
+  padding: 8px 16px;
+  background: var(--primary-color, #2563eb);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.submenu-content .retry-btn:hover {
+  background: var(--primary-color-dark, #1d4ed8);
+}
+
+/* Ajustar o main-content quando o submenu está aberto */
+.main-content.with-submenu {
+  margin-left: 320px; /* Largura do submenu */
+}
+
+.app-layout.collapsed .main-content.with-submenu {
+  margin-left: 320px; /* Mesmo valor independente do estado da barra principal */
+}
+
+/* Estilos para o botão menu-button */
+.menu-button {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+
+.menu-button .menu-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary, #64748b);
+  transition: transform 0.2s ease;
+}
+
+.menu-button.active .menu-arrow {
+  color: var(--primary-color, #2563eb);
+}
+
+/* Responsive Design para o submenu */
+@media (max-width: 1024px) {
+  .dashboard-submenu {
+    width: 280px;
+  }
+  
+  .main-content.with-submenu {
+    margin-left: 280px;
+  }
+  
+  .app-layout.collapsed .main-content.with-submenu {
+    margin-left: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-submenu {
+    position: fixed;
+    left: 0;
+    width: 100vw;
+    z-index: 200;
+    transform: translateX(0);
+  }
+  
+  .main-content.with-submenu {
+    margin-left: 0;
+  }
+  
+  .app-layout.collapsed .main-content.with-submenu {
+    margin-left: 0;
+  }
+  
+  /* Overlay para mobile */
+  .dashboard-submenu::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+  }
+}

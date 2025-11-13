@@ -1,0 +1,433 @@
+/* Comparison Chart - Side-by-Side Node Charts */
+
+.comparison-chart-container {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s ease;
+}
+
+/* Compact Layout Styles */
+.stats-compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Single Line Stats Layout - Table Format */
+.stats-single-line {
+  display: grid;
+  grid-template-columns: 20px 1fr 60px 60px 60px 60px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.stats-single-line:last-child {
+  border-bottom: none;
+}
+
+.stat-color-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stat-metric-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: #1e293b;
+  min-width: fit-content;
+}
+
+.stat-compact {
+  font-size: 12px;
+  color: #475569;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.stat-compact strong {
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.comparison-compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.chart-stats.compact {
+  padding: 12px 0;
+}
+
+.comparison-summary.compact {
+  padding: 8px 16px;
+  background: #f8fafc;
+  border-radius: 6px;
+  margin-top: 12px;
+}
+
+.comparison-chart-container:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.comparison-chart-container.error {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+/* Header */
+.comparison-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.metric-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+}
+
+.metric-unit {
+  font-size: 12px;
+  color: #64748b;
+  background: #f8fafc;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+}
+
+/* Charts Row - Side by Side Layout */
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.chart-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-wrapper {
+  height: auto;
+  min-height: 280px;
+  position: relative;
+  background: #fafbfc;
+  border: 1px solid #f1f5f9;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Chart canvas container - fixed height */
+.chart-canvas-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Chart Overlay Stats - positioned at bottom of chart wrapper */
+.chart-overlay-stats {
+  margin-top: 8px;
+  background: rgba(248, 250, 252, 0.95);
+  border-radius: 6px;
+  padding: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(2px);
+  flex-shrink: 0;
+}
+
+/* Stats Table Header */
+.stats-header {
+  display: grid;
+  grid-template-columns: 20px 1fr 60px 60px 60px 60px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 8px 0;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.stats-header > div {
+  text-align: right;
+}
+
+.stats-header > span {
+  text-align: left;
+}
+
+/* Node-specific styling */
+.node-a-column .chart-wrapper {
+  border-left: 4px solid #ef4444;
+}
+
+.node-c-column .chart-wrapper {
+  border-left: 4px solid #f97316;
+}
+
+/* No Data State */
+.no-data-state {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  text-align: center;
+}
+
+.no-data-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+  opacity: 0.6;
+}
+
+.no-data-state span {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Chart Statistics */
+.chart-stats {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.node-a-stats {
+  border-left: 3px solid #ef4444;
+}
+
+.node-c-stats {
+  border-left: 3px solid #f97316;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.stats-row:last-child {
+  margin-bottom: 0;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.stat-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  font-family: 'Courier New', monospace;
+}
+
+/* Comparison Summary */
+.comparison-summary {
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.comparison-stats {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.comparison-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.comparison-label {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.comparison-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  font-family: 'Courier New', monospace;
+}
+
+.comparison-value.node-a {
+  color: #ef4444;
+}
+
+.comparison-value.node-c {
+  color: #f97316;
+}
+
+/* Chart Error */
+.chart-error {
+  padding: 40px 20px;
+  text-align: center;
+  color: #ef4444;
+}
+
+.chart-error h4 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.chart-error p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .chart-wrapper {
+    height: 240px;
+  }
+  
+  .comparison-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .charts-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .chart-wrapper {
+    height: 220px;
+  }
+  
+  .comparison-stats {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .comparison-item {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  
+  .comparison-item:last-child {
+    border-bottom: none;
+  }
+}
+
+/* Animation for loading states */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.chart-wrapper.loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Dark Theme Support */
+[data-theme="dark"] .comparison-chart-container {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .comparison-header {
+  border-bottom-color: #334155;
+}
+
+[data-theme="dark"] .chart-wrapper {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .chart-stats {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .comparison-summary {
+  border-top-color: #334155;
+}
+
+[data-theme="dark"] .metric-title,
+[data-theme="dark"] .stat-value,
+[data-theme="dark"] .comparison-value {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .metric-unit {
+  background: #334155;
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .stat-label,
+[data-theme="dark"] .comparison-label,
+[data-theme="dark"] .no-data-state {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .stat-metric-name {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .stats-single-line {
+  border-color: #334155;
+}
+
+[data-theme="dark"] .chart-overlay-stats {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .stats-header {
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+  color: #94a3b8;
+}
