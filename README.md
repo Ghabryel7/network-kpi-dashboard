@@ -355,11 +355,13 @@ Este projeto está licenciado sob a licença MIT - veja o arquivo [LICENSE](LICE
 
 Contribuições são bem-vindas! Veja o arquivo [CONTRIBUTING.md](CONTRIBUTING.md) para detalhes sobre como contribuir.
 
-## 📧 Contato
+## 👤 Autor
 
-Ghabryel Carvalho - [@Ghabryel7](https://github.com/Ghabryel7)
+**Ghabryel Carvalho**
 
-Link do Projeto: [https://github.com/Ghabryel7/network-kpi-dashboard](https://github.com/Ghabryel7/network-kpi-dashboard)
+- GitHub: [@seu-usuario](https://github.com/seu-usuario)
+- LinkedIn: [Ghabryel Lucas Soares Carvalho](https://www.linkedin.com/in/ghabryel-lucas-4a462a171)
+- Email: ghabryellucas@hotmail.com
 
 ---
 
